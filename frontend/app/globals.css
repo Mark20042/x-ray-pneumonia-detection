@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #e7eaef;
+  --color-surface: #f6f7fa;
+  --color-ink: #12161c;
+  --color-indigo: #2a4c9e;
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/*
+ * Three flat colours, no gradients:
+ *   mist #E7EAEF · graphite #12161C · indigo #2A4C9E
+ * Type: one family — Archivo. Headings tight and heavy, figures tabular.
+ */
+html,
+body {
+  height: 100%;
+  background-color: #e7eaef;
+  color: #12161c;
+}
+
+body {
+  font-family: var(--font-ui), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-ui), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.034em;
+  line-height: 1.04;
+}
+
+/* Figures: same family, tabular so columns line up. */
+.num {
+  font-family: var(--font-ui), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: #2a4c9e;
+  color: #f6f7fa;
+}
+
+*:focus-visible {
+  outline: 2px solid #2a4c9e;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .t-ink {
+    color: #12161c;
+  }
+  .t-body {
+    color: rgba(18, 22, 28, 0.82);
+  }
+  .t-muted {
+    color: rgba(18, 22, 28, 0.6);
+  }
+  .t-faint {
+    color: rgba(18, 22, 28, 0.42);
+  }
+
+  /* Small caps section label. */
+  .label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(18, 22, 28, 0.5);
+  }
+
+  /* One surface for the whole tool; sections are divided by hairlines. */
+  .soft-card {
+    border: 1px solid rgba(18, 22, 28, 0.12);
+    border-radius: 0.75rem;
+    background-color: #f6f7fa;
+    box-shadow:
+      0 1px 1px rgba(22, 32, 56, 0.04),
+      0 12px 26px -20px rgba(22, 32, 56, 0.34),
+      0 30px 55px -46px rgba(22, 32, 56, 0.3);
+  }
+
+  .soft-inset {
+    border: 1px solid rgba(18, 22, 28, 0.1);
+    border-radius: 0.55rem;
+    background-color: #e2e6ee;
+    box-shadow:
+      inset 0 2px 5px rgba(22, 32, 56, 0.08),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  /* Soft 3D button: lifts on hover, presses into its own shadow. */
+  .soft-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 1px solid rgba(18, 22, 28, 0.14);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    color: #12161c;
+    background-color: #f6f7fa;
+    box-shadow:
+      0 1px 1px rgba(22, 32, 56, 0.05),
+      0 4px 10px -6px rgba(22, 32, 56, 0.26),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease,
+      background-color 120ms ease;
+  }
+
+  .soft-btn:hover:not(:disabled) {
+    background-color: #ffffff;
+    box-shadow:
+      0 2px 2px rgba(22, 32, 56, 0.07),
+      0 8px 16px -8px rgba(22, 32, 56, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .soft-btn:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 3px 7px rgba(22, 32, 56, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .soft-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+    background-color: #dde1e9;
+  }
+
+  .soft-btn-primary {
+    border-color: rgba(18, 22, 28, 0.2);
+    background-color: #2a4c9e;
+    color: #f6f7fa;
+    box-shadow:
+      0 1px 1px rgba(22, 32, 56, 0.14),
+      0 8px 16px -8px rgba(42, 76, 158, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .soft-btn-primary:hover:not(:disabled) {
+    background-color: #3458b0;
+    box-shadow:
+      0 2px 2px rgba(22, 32, 56, 0.14),
+      0 12px 22px -10px rgba(42, 76, 158, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .soft-btn-primary:active:not(:disabled) {
+    background-color: #1e3a7c;
+    box-shadow:
+      inset 0 3px 8px rgba(12, 20, 40, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  /* Segmented model picker. */
+  .seg {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1px solid rgba(18, 22, 28, 0.13);
+    border-radius: 0.5rem;
+    background-color: #e7eaef;
+    padding: 0.4rem 0.55rem;
+    text-align: left;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .seg:hover {
+    border-color: rgba(18, 22, 28, 0.26);
+  }
+
+  .seg[data-active="true"] {
+    border-color: #12161c;
+    background-color: #dde2ea;
+    box-shadow: inset 0 2px 5px rgba(22, 32, 56, 0.14);
+  }
+
+  /* Indeterminate bar shown while a prediction is in flight. */
+  .scan-track {
+    overflow: hidden;
+  }
+
+  .scan-fill {
+    width: 34%;
+    animation: scan-run 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .seg-dot {
+    display: grid;
+    place-items: center;
+    width: 12px;
+    height: 12px;
+    flex: none;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(18, 22, 28, 0.3);
+  }
+
+  .seg[data-active="true"] .seg-dot {
+    border-color: #12161c;
+  }
+
+  .seg[data-active="true"] .seg-dot::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: #12161c;
+  }
+}
+
+@keyframes scan-run {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-fill {
+    width: 100%;
+    animation: none;
+    opacity: 0.45;
+  }
+}

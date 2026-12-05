@@ -1,0 +1,7 @@
+# Local development backend (FastAPI + TensorFlow CPU)
+# Install with: pip install -r requirements-dev.txt
+tensorflow-cpu>=2.17,<2.22
+fastapi[standard]>=0.115
+pillow>=11.0
+python-multipart>=0.0.20
+uvicorn>=0.30
